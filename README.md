@@ -69,29 +69,6 @@ Update ESP32 endpoint if needed:
 flutter run
 ```
 
-## Database Setup (Supabase)
-
-Run this in your Supabase SQL editor:
-
-```sql
-create table if not exists history (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  action text not null,
-  data jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now()
-);
-
-create table if not exists extracts (
-  id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references auth.users(id) on delete cascade,
-  title text not null,
-  content jsonb not null default '{}'::jsonb,
-  status text not null default 'active',
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-```
 
 Enable RLS and restrict each user to their own records.
 
@@ -106,19 +83,6 @@ lib/
 ├─ screens/
 └─ widgets/
 ```
-
-## Current Notes
-
-- Some in-app branding still shows **TransVision** (legacy naming).
-- Local HTTP is used for ESP32-CAM streams/capture.
-- `.env` exists, but runtime config is currently constant-based in services.
-
-## Roadmap
-
-- Move config fully to `.env`
-- Improve BLE/device discovery flow
-- Add screenshots and demo GIFs
-- Add CI, lint, and release workflow
 
 ## Contributing
 
